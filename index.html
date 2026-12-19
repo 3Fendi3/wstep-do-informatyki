@@ -280,6 +280,8 @@ footer.slim .fb .link{display:none}
 .cg.ws.mu{gap:2px 3px}
 .cg.ws.mu>span{height:28px}
 .cg.ws.mu>span.ul{height:3px}
+.rst{display:block;margin:18px auto 4px;padding:8px 12px;background:none;border:0;color:var(--muted);font:500 .85rem var(--sans);text-decoration:underline;cursor:pointer}
+.rst:hover{color:var(--bad)}
 .cg.ws.mu .dg{font-size:1.15rem}
 .cg.ws.mu input.wc.sc{height:24px;font-size:.85rem}
 .cg.ws.mu input.wc.rs{height:34px}
@@ -1723,7 +1725,9 @@ const next=L.findIndex((l,i)=>!store.stars[i]);const n=next<0?0:next;const done=
 paint(`<button type="button" class="go" style="background:${WORLDS[L[n].w][2]}" id="go"><small>${next<0?'Wszystko przerobione, powtórz':done?'Graj dalej':'Zacznij tutaj'} · lekcja ${n+1} z ${L.length}</small>${L[n].name}</button>
 <div class="worlds">${WORLDS.map((w,i)=>{const ls=L.map((l,k)=>[l,k]).filter(([l])=>l.w===i);const d=ls.filter(([,k])=>store.stars[k]).length;return `<button type="button" class="world" data-w="${i}" style="--a:${w[2]}"><em></em>${w[0]}<small>${w[1]} · ${d}/${ls.length}</small><span class="bar"><i style="display:block;width:${100*d/ls.length}%"></i></span></button>`}).join('')}</div>
 <button type="button" class="go exam" id="exam"><small>30 zadań · 20 minut${store.best!=null?` · najlepszy wynik ${store.best}%`:''}</small>Próbne kolokwium</button>
-<div class="tools"><button type="button" class="tl" id="tw"><b>${store.wrong.length}</b>Moje błędy</button><button type="button" class="tl" id="tf"><b>${store.know.length}/${DICT.length}</b>Fiszki</button><button type="button" class="tl" id="to"><b>🧮</b>Policz swoje</button></div>`);
+<div class="tools"><button type="button" class="tl" id="tw"><b>${store.wrong.length}</b>Moje błędy</button><button type="button" class="tl" id="tf"><b>${store.know.length}/${DICT.length}</b>Fiszki</button><button type="button" class="tl" id="to"><b>🧮</b>Policz swoje</button></div>
+<button type="button" class="rst" id="rst">Zresetuj cały postęp</button>`);
+$('#rst').onclick=()=>{if(!confirm('Na pewno zresetować cały postęp? Gwiazdki, błędy, fiszki i najlepszy wynik zostaną usunięte. Tego nie da się cofnąć.'))return;store={stars:{},wrong:[],know:[],best:null};try{localStorage.removeItem('wdi3');localStorage.removeItem('wdi2')}catch(e){}home()};
 $('#go').onclick=()=>startLesson(n);$('#exam').onclick=examIntro;
 $$('.world').forEach(b=>b.onclick=()=>world(+b.dataset.w));
 $('#tw').onclick=startReview;$('#tf').onclick=cards;$('#to').onclick=()=>own(0)}
